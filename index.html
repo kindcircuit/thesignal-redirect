@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TheSignal — Redirecting</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b1120;
+      color: #f1f5f9;
+      display: flex;
+      min-height: 100vh;
+      margin: 0;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 360px;
+      padding: 24px;
+      border-radius: 12px;
+      background: #111827;
+      border: 1px solid #334155;
+    }
+    h1 { font-size: 18px; margin: 0 0 8px; }
+    p { font-size: 14px; color: #94a3b8; margin: 0 0 20px; }
+    a.btn {
+      display: inline-block;
+      background: #0f6b5c;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="title">Returning to TheSignal…</h1>
+    <p id="message">If the app doesn't open automatically, tap the button below.</p>
+    <a id="openBtn" class="btn" href="#">Open TheSignal</a>
+  </div>
+
+  <script>
+    (function () {
+      const search = window.location.search || "";
+      const target = "thesignal://fyers-auth" + search;
+      const btn = document.getElementById("openBtn");
+      btn.href = target;
+
+      if (search.includes("auth_code=")) {
+        // Trigger automatic handoff to the Android app.
+        window.location.replace(target);
+      } else {
+        document.getElementById("title").textContent = "Waiting for Fyers Login";
+        document.getElementById("message").textContent =
+          "No auth_code was found in the URL. Start login from TheSignal.";
+        btn.style.display = "none";
+      }
+    })();
+  </script>
+</body>
+</html>
